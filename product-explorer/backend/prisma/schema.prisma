@@ -1,0 +1,17 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Product {
+  id        Int    @id @default(autoincrement())
+  title     String
+  author    String
+  price     Float?
+  imageUrl  String
+  sourceUrl String @unique
+}
